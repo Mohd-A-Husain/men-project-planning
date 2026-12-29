@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Application | HireFlow</title>
+</head>
+<body>
+
+    <h1>Edit Application</h1>
+
+    <form action="/applications/<%= application._id %>?_method=PUT" method="POST">
+
+        <label for="companyName">Company Name</label>
+        <input
+            type="text"
+            id="companyName"
+            name="companyName"
+            value="<%= application.companyName %>"
+            required
+        >
+
+        <label for="jobTitle">Job Title</label>
+        <input
+            type="text"
+            id="jobTitle"
+            name="jobTitle"
+            value="<%= application.jobTitle %>"
+            required
+        >
+
+        <label for="status">Status</label>
+
+        <select id="status" name="status">
+
+            <% const statuses = ['Saved', 'Applied', 'Screening', 'Interview', 'Offer', 'Accepted', 'Rejected', 'Withdrawn'] %>
+
+            <% statuses.forEach(status => { %>
+
+                <option
+                    value="<%= status %>"
+                    <%= application.status === status ? 'selected' : '' %>
+                >
+                    <%= status %>
+                </option>
+
+            <% }) %>
+
+        </select>
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+    <a href="/applications/<%= application._id %>">Cancel</a>
+
+</body>
+</html>

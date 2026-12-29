@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applications | HireFlow</title>
+</head>
+<body>
+
+    <h1>My Applications</h1>
+
+    <a href="/applications/new">New Application</a>
+
+    <% if (applications.length === 0) { %>
+
+        <p>No applications yet.</p>
+
+    <% } else { %>
+
+        <% applications.forEach(application => { %>
+
+            <div>
+                <h2><%= application.jobTitle %></h2>
+                <p>Company: <%= application.companyName %></p>
+                <p>Status: <%= application.status %></p>
+            </div>
+            <a href="/applications/<%= application._id %>"> View Application</a>
+
+        <% }) %>
+
+    <% } %>
+
+    <a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Application | HireFlow</title>
+</head>
+<body>
+
+    <h1>New Application</h1>
+
+    <form action="/applications" method="POST">
+
+        <label for="companyName">Company Name</label>
+        <input type="text" id="companyName" name="companyName" required/>
+
+        <label for="jobTitle">Job Title</label>
+        <input type="text" id="jobTitle" name="jobTitle" required />
+
+        <label for="status">Status</label>
+        <select id="status" name="status">
+
+            <option value="Saved">Saved</option>
+            <option value="Applied">Applied</option>
+            <option value="Screening">Screening</option>
+            <option value="Interview">Interview</option>
+            <option value="Offer">Offer</option>
+            <option value="Accepted">Accepted</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Withdrawn">Withdrawn</option>
+
+        </select>
+
+        <button type="submit">Create Application</button>
+    </form>
+
+</body>
+</html>

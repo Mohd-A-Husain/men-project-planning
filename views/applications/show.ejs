@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= application.jobTitle %> | HireFlow</title>
+</head>
+<body>
+
+    <h1><%= application.jobTitle %></h1>
+
+    <p>Company: <%= application.companyName %></p>
+
+    <p>Status: <%= application.status %></p>
+
+    <a href="/applications">Back to Applications</a>
+
+    <a href="/applications/<%= application._id %>/edit">Edit Application</a>
+
+    <form action="/applications/<%= application._id %>?_method=DELETE" method="POST">
+    <button type="submit">Delete Application</button>
+</form>
+    
+</body>
+</html>
